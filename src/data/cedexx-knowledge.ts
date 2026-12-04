@@ -288,7 +288,7 @@ export const CEDEXX_KNOWLEDGE = {
     { name: 'Pricing', path: '/pricing', description: 'Individual & Family plans ($16.99–$52.99/mo) + Custom Community, Workforce & Institutional Pricing' },
     { name: 'Partners', path: '/partners', description: 'Ecosystems We Serve, Partner With CEDEXX (5 partnership tracks), and Custom Quote Inquiry Form' },
     { name: 'Enroll', path: '/enroll', description: 'Self-service membership enrollment and Stripe checkout' },
-    { name: 'Blog', path: '/blog', description: 'Featured Faith & Wholeness reflection by Daisy Gonzalez + 6 clinical & wellness articles' },
+    { name: 'Blog', path: '/blog', description: 'Featured Founder Reflections & Wellness Initiatives (December Mind Renewal Challenge, Fall P.U.M.P.K.I.N. Reflection, September Faith & Wholeness) + 6 clinical & wellness articles' },
     { name: 'FAQ', path: '/faq', description: 'Frequently asked questions on activation, Member ID, coverage, and billing' },
     { name: 'Contact', path: '/contact', description: 'Contact form, toll-free (754) 432-2201, local (754) 432-2201, support@cedexx.net' },
     { name: 'Privacy Policy', path: '/privacy', description: 'HIPAA and privacy compliance' },
@@ -319,8 +319,18 @@ export const CEDEXX_KNOWLEDGE = {
 
   blogArticles: [
     {
+      title: 'The December Mind Renewal Challenge: 21 Days to a More Positive Mindset — A CEDEXX Mental Wellness Initiative',
+      category: 'Mental Wellness Initiative (December 2026)',
+      summary: 'A 21-day guided daily practice led by Founder Daisy Gonzalez exploring negativity bias, neuroplasticity, and 4 science-informed exercises (10–15 min/day): Positive Memory Rehearsal, Thought Interruption & Replacement (Recognize, Separate, Reframe, Redirect), Third-Person Identity Rewiring, and Morning Mental Priming.',
+    },
+    {
+      title: 'Pumpkin Spice & Everything Nice: A Season to Slow Down, Trust More, and Grow Deeper',
+      category: 'Fall Edition (October 2026)',
+      summary: 'A seasonal Founder Reflection by Daisy Gonzalez featuring The P.U.M.P.K.I.N. Practice (Pray with Purpose, Unplug to Unwind, Meditate on What Matters, Practice Gratitude, Keep Growing in Faith, Intentionally Invest in Yourself, Nurture New Beginnings) and five end-of-year reflection questions.',
+    },
+    {
       title: 'True Wellness: Caring for Body, Mind, and Spirit — A Personal Reflection from CEDEXX Founder Daisy Gonzalez',
-      category: 'Faith & Wholeness (Featured Article)',
+      category: 'Faith & Wholeness (September 2026)',
       summary: 'Founder Daisy Gonzalez shares how true wellness cares for the whole person—body, mind, and spirit—featuring Scripture reflections on 3 John 1:2 ("prosper in all things and be in health, just as your soul prospers"), Romans 12:2 (renewing of the mind), Matthew 11:28, and Psalm 23:3 ("He restores my soul"), plus a Daily Scripture & Wellness Reflections email signup.',
     },
     {

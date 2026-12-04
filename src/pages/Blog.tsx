@@ -1,6 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { Card } from '../components/ui';
-import { User, ArrowRight, Shield, Heart, Sparkles, CheckCircle2, Loader2, Quote, BookOpen } from 'lucide-react';
+import { User, ArrowRight, Shield, Heart, Sparkles, CheckCircle2, Loader2, Quote, BookOpen, Brain, Sun, Moon, RefreshCw, MessageCircleHeart } from 'lucide-react';
+
+type FounderEditionId = 'december-2026' | 'fall-2026' | 'september-2026';
 
 interface BlogPost {
   id: string;
@@ -11,7 +14,62 @@ interface BlogPost {
   authorRole: string;
   category: string;
   isFounderArticle?: boolean;
+  founderEditionId?: FounderEditionId;
 }
+
+const MIND_RENEWAL_GOALS = [
+  'Become more aware of recurring negative thought patterns.',
+  'Give positive experiences more attention.',
+  'Reduce the habit of repeatedly revisiting past disappointments.',
+  'Develop more encouraging internal conversations.',
+  'Practice gratitude and intentional thinking.',
+  'Become more present and mindful of the good in everyday life.',
+];
+
+const POSITIVE_MEMORY_QUESTIONS = [
+  'What happened?',
+  'What made this moment special?',
+  'How did I feel?',
+  'Why am I grateful for this experience?',
+];
+
+const THOUGHT_INTERRUPTION_STEPS = [
+  {
+    step: 'RECOGNIZE',
+    prompt: "I'm noticing that I'm returning to something unpleasant.",
+  },
+  {
+    step: 'SEPARATE',
+    prompt: 'That experience happened, but it is not happening right now.',
+  },
+  {
+    step: 'REFRAME',
+    prompt: "What did I learn? What do I know now that I didn't know then?",
+  },
+  {
+    step: 'REDIRECT',
+    prompt: 'What is one good thing in my present life that deserves my attention?',
+  },
+];
+
+const OLD_INTERNAL_STATEMENTS = [
+  'I always focus on the negative.',
+  "I can't stop thinking about what went wrong.",
+  'I am not good at seeing the positive.',
+];
+
+const NEW_INTERNAL_STATEMENTS = [
+  'I am learning to recognize the good in my life.',
+  'I am becoming more intentional about where I place my attention.',
+  'I can acknowledge yesterday without allowing it to define today.',
+  'I am learning to appreciate the good that surrounds me.',
+];
+
+const MORNING_PRIMING_QUESTIONS = [
+  'What am I looking forward to today?',
+  'What is something I appreciate about my life?',
+  'What kind of thoughts do I want to nurture today?',
+];
 
 const PUMPKIN_PRACTICE = [
   {
@@ -78,6 +136,30 @@ const FALL_REFLECTION_QUESTIONS = [
 
 const POSTS: BlogPost[] = [
   {
+    id: 'december-mind-renewal-challenge',
+    title: 'The December Mind Renewal Challenge: 21 Days to a More Positive Mindset',
+    excerpt:
+      'What if you made a commitment to give the good in your life as much attention as you’ve given the difficult things? Join Founder Daisy Gonzalez in a practical 10–15 minute daily practice.',
+    date: 'December 2026',
+    author: 'Daisy Gonzalez',
+    authorRole: 'Founder & CEO, CEDEXX',
+    category: 'Mental Wellness Initiative',
+    isFounderArticle: true,
+    founderEditionId: 'december-2026',
+  },
+  {
+    id: 'fall-pumpkin-spice-reflection',
+    title: 'Pumpkin Spice & Everything Nice: A Season to Slow Down, Trust More, and Grow Deeper',
+    excerpt:
+      'As the air shifts and the year winds down, explore The P.U.M.P.K.I.N. Practice and five end-of-year reflection questions to nourish your spirit, mind, and household.',
+    date: 'October 2026',
+    author: 'Daisy Gonzalez',
+    authorRole: 'Founder & CEO, CEDEXX',
+    category: 'Faith & Reflection',
+    isFounderArticle: true,
+    founderEditionId: 'fall-2026',
+  },
+  {
     id: 'true-wellness-faith-renewal',
     title: 'True Wellness: Caring for Body, Mind, and Spirit',
     excerpt:
@@ -87,6 +169,7 @@ const POSTS: BlogPost[] = [
     authorRole: 'Founder & CEO, CEDEXX',
     category: 'Faith & Wholeness',
     isFounderArticle: true,
+    founderEditionId: 'september-2026',
   },
   {
     id: 'pediatric-ai-2025',
@@ -151,11 +234,21 @@ const POSTS: BlogPost[] = [
 ];
 
 export function Blog() {
-  const [activeFounderPost, setActiveFounderPost] = useState<'fall-2026' | 'september-2026'>('fall-2026');
+  const [activeFounderPost, setActiveFounderPost] = useState<FounderEditionId>('december-2026');
   const [scriptureEmail, setScriptureEmail] = useState<string>('');
   const [scriptureName, setScriptureName] = useState<string>('');
   const [scriptureSubmitting, setScriptureSubmitting] = useState<boolean>(false);
   const [scriptureSent, setScriptureSent] = useState<boolean>(false);
+
+  // Support direct deep links (e.g. /blog?edition=december-2026, fall-2026, september-2026)
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const edition = new URLSearchParams(window.location.search).get('edition');
+      if (edition === 'december-2026' || edition === 'fall-2026' || edition === 'september-2026') {
+        setActiveFounderPost(edition);
+      }
+    }
+  }, []);
 
   const handleScriptureSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -200,9 +293,24 @@ export function Blog() {
           </p>
 
           {/* Founder Edition Switcher */}
-          <div className="mt-8 inline-flex flex-wrap items-center justify-center gap-2 bg-white/10 backdrop-blur-md p-1.5 rounded-2xl border border-white/15">
+          <div className="mt-8 inline-flex flex-wrap items-center justify-center gap-2 bg-white/10 backdrop-blur-md p-1.5 rounded-2xl border border-white/15" role="tablist" aria-label="Featured Blog Editions">
             <button
               type="button"
+              role="tab"
+              aria-selected={activeFounderPost === 'december-2026'}
+              onClick={() => setActiveFounderPost('december-2026')}
+              className={`px-5 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition-all ${
+                activeFounderPost === 'december-2026'
+                  ? 'bg-[#23d9b0] text-[#050249] shadow-md'
+                  : 'text-white/80 hover:text-white hover:bg-white/10'
+              }`}
+            >
+              December Challenge: 21-Day Mind Renewal
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeFounderPost === 'fall-2026'}
               onClick={() => setActiveFounderPost('fall-2026')}
               className={`px-5 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition-all ${
                 activeFounderPost === 'fall-2026'
@@ -214,6 +322,8 @@ export function Blog() {
             </button>
             <button
               type="button"
+              role="tab"
+              aria-selected={activeFounderPost === 'september-2026'}
               onClick={() => setActiveFounderPost('september-2026')}
               className={`px-5 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider transition-all ${
                 activeFounderPost === 'september-2026'
@@ -229,7 +339,415 @@ export function Blog() {
 
       {/* ── FEATURED FOUNDER REFLECTION ── */}
       <section id="founder-reflection-top" className="container mx-auto px-6 max-w-5xl -mt-16 relative z-20">
-        {activeFounderPost === 'fall-2026' ? (
+        {activeFounderPost === 'december-2026' ? (
+          <article className="bg-white rounded-[2.5rem] sm:rounded-[3rem] shadow-2xl border border-teal-100/80 overflow-hidden">
+            {/* Featured Image */}
+            <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-900">
+              <img
+                src="/images/december-mind-renewal.jpg"
+                onError={(e) => {
+                  (e.currentTarget as HTMLImageElement).src = '/images/faith-wellness-restoration.jpg';
+                }}
+                alt="Open linen-bound journal and ceramic mug of herbal tea on a warm wooden desk beside a frost-kissed December window"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#050249]/95 via-[#050249]/35 to-transparent" />
+
+              <div className="absolute bottom-6 left-6 right-6 sm:bottom-10 sm:left-10 sm:right-10 text-white">
+                <div className="flex flex-wrap items-center gap-3 mb-3">
+                  <span className="bg-[#23d9b0] text-[#050249] text-[10px] font-black uppercase tracking-widest px-3.5 py-1 rounded-full shadow-md">
+                    A CEDEXX Mental Wellness Initiative
+                  </span>
+                  <span className="bg-white/20 backdrop-blur-md text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full">
+                    21-Day Challenge • Neuroplasticity • Mindset
+                  </span>
+                  <span className="text-xs text-teal-200 font-medium">
+                    December 2026
+                  </span>
+                </div>
+                <h2 className="text-2xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight italic leading-tight text-white drop-shadow-md">
+                  The December Mind Renewal Challenge
+                </h2>
+                <p className="text-xs sm:text-base text-blue-100/95 font-medium italic mt-2 max-w-2xl">
+                  21 Days to a More Positive Mindset — A CEDEXX Mental Wellness Initiative | December
+                </p>
+              </div>
+            </div>
+
+            {/* Author Badge */}
+            <div className="px-6 sm:px-12 pt-8 pb-4 flex items-center justify-between border-b border-slate-100 flex-wrap gap-4">
+              <div className="flex items-center gap-3.5">
+                <div className="h-12 w-12 rounded-full bg-[#050249] text-[#23d9b0] font-black flex items-center justify-center text-sm shadow-sm ring-4 ring-teal-50">
+                  DG
+                </div>
+                <div>
+                  <h4 className="font-black text-[#050249] text-base leading-tight">
+                    Daisy Gonzalez
+                  </h4>
+                  <p className="text-xs text-slate-500 font-medium">
+                    Founder &amp; CEO, CEDEXX
+                  </p>
+                </div>
+              </div>
+
+              <span className="text-xs font-bold text-slate-500 italic">
+                Daily commitment: 10–15 minutes • Notebook or journal
+              </span>
+            </div>
+
+            {/* Full Article Content */}
+            <div className="p-6 sm:p-12 text-slate-700 leading-relaxed text-base sm:text-lg font-medium space-y-6">
+              {/* Highlighted Opening Prompt */}
+              <div className="p-6 sm:p-8 rounded-2xl sm:rounded-3xl bg-[#050249] text-white shadow-md relative overflow-hidden">
+                <div className="absolute -top-12 -right-12 w-40 h-40 bg-[#23d9b0]/15 rounded-full blur-2xl" />
+                <Quote className="h-8 w-8 text-[#23d9b0] mb-3 opacity-80" />
+                <p className="text-lg sm:text-2xl font-black italic leading-snug tracking-tight text-[#23d9b0]">
+                  "What if you made a commitment to give the good in your life as much attention as you've given the difficult things?"
+                </p>
+              </div>
+
+              <p className="text-slate-600 leading-relaxed">
+                As we approach the end of another year, December offers a beautiful opportunity to pause, reflect, and become more intentional about how we think.
+              </p>
+
+              <p className="text-slate-600 leading-relaxed">
+                Have you ever noticed that sometimes the disappointments, mistakes, unpleasant conversations, or difficult experiences seem to come to mind before the good memories do?
+              </p>
+
+              <p className="text-[#050249] font-black italic text-lg">
+                You're not alone.
+              </p>
+
+              {/* Science Context: Negativity Bias & Neuroplasticity */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+                <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2">
+                  <div className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-slate-600">
+                    <Brain className="h-4 w-4 text-[#050249]" />
+                    Why It Happens: Negativity Bias
+                  </div>
+                  <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                    Our brains have a natural tendency called <strong className="text-[#050249]">negativity bias</strong>. This means we often give more attention to negative experiences than positive ones. Over time, the way we repeatedly direct our attention can influence our thinking habits.
+                  </p>
+                </div>
+                <div className="p-6 rounded-2xl bg-[#f0fdf9] border border-teal-200/80 space-y-2">
+                  <div className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest text-teal-800">
+                    <Sparkles className="h-4 w-4 text-teal-700" />
+                    The Encouraging Part: Neuroplasticity
+                  </div>
+                  <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
+                    Through a process called <strong className="text-[#050249]">neuroplasticity</strong>, our brains have the ability to adapt and develop new patterns throughout life. We can practice paying more attention to positive experiences, challenging unhelpful thought patterns, and developing a healthier relationship with our thoughts.
+                  </p>
+                </div>
+              </div>
+
+              <p className="text-[#050249] font-bold leading-relaxed">
+                And that's exactly what we're going to work on this December!
+              </p>
+
+              <div className="h-px w-full bg-slate-100 my-8" />
+
+              {/* Section: Introducing the 21-Day Mind Renewal Challenge */}
+              <div className="space-y-5">
+                <div>
+                  <span className="text-xs font-black uppercase tracking-widest text-teal-800 bg-teal-50 px-3 py-1 rounded-full border border-teal-200/70">
+                    21-Day Commitment
+                  </span>
+                  <h3 className="text-2xl sm:text-3xl font-black text-[#050249] uppercase italic tracking-tight mt-3">
+                    Introducing the 21-Day Mind Renewal Challenge
+                  </h3>
+                  <p className="text-slate-600 mt-2">
+                    For the next 21 days, we're inviting you to join us in a simple daily practice designed to help you:
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  {MIND_RENEWAL_GOALS.map((goal, idx) => (
+                    <div
+                      key={idx}
+                      className="p-4 sm:p-5 rounded-2xl bg-[#eff6ff]/70 border border-blue-100 flex items-start gap-3"
+                    >
+                      <CheckCircle2 className="h-5 w-5 text-[#050249] shrink-0 mt-0.5" />
+                      <span className="text-sm sm:text-base font-semibold text-slate-700">
+                        {goal}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="p-5 sm:p-6 rounded-2xl bg-amber-50/80 border-l-4 border-amber-500 space-y-2">
+                  <p className="text-sm sm:text-base font-black text-[#050249]">
+                    Our founder, Daisy Gonzalez, will be participating in this 21-day challenge herself!
+                  </p>
+                  <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
+                    This isn't about telling anyone to pretend everything is perfect or ignore difficult experiences. It's about being intentional with the thoughts we nurture and learning not to let yesterday's disappointments overshadow today's possibilities.
+                  </p>
+                  <p className="text-sm font-bold text-[#050249] italic">
+                    If you'd like to join Daisy, follow along and practice each exercise with us!
+                  </p>
+                </div>
+              </div>
+
+              <div className="h-px w-full bg-slate-100 my-8" />
+
+              {/* Section: Your Daily 21-Day Practice */}
+              <div className="space-y-6">
+                <div>
+                  <span className="text-xs font-black uppercase tracking-widest text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-100">
+                    10–15 Minutes Each Day
+                  </span>
+                  <h3 className="text-2xl sm:text-3xl font-black text-[#050249] uppercase italic tracking-tight mt-3">
+                    Your Daily 21-Day Practice
+                  </h3>
+                  <p className="text-sm sm:text-base text-slate-600 font-semibold italic mt-1">
+                    Set aside approximately 10–15 minutes each day. A notebook or journal is all you need.
+                  </p>
+                </div>
+
+                {/* Exercise 1: Positive Memory Rehearsal */}
+                <div className="p-6 sm:p-8 rounded-2xl sm:rounded-3xl bg-slate-50/90 border border-slate-200/80 shadow-sm space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex items-center gap-3.5">
+                      <div className="h-11 w-11 rounded-xl bg-[#050249] text-[#23d9b0] font-black text-lg flex items-center justify-center shrink-0 shadow-sm">
+                        1
+                      </div>
+                      <h4 className="text-lg sm:text-xl font-black text-[#050249] tracking-tight">
+                        The Positive Memory Rehearsal
+                      </h4>
+                    </div>
+                    <span className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-[#050249] bg-teal-100/80 px-3.5 py-1.5 rounded-full">
+                      <Moon className="h-3.5 w-3.5 text-teal-800" />
+                      5 minutes | Evening
+                    </span>
+                  </div>
+
+                  <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+                    Every evening, write down three good things that happened during your day. Don't just make a list. Take a moment to revisit each experience. Ask yourself:
+                  </p>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {POSITIVE_MEMORY_QUESTIONS.map((q, idx) => (
+                      <div key={idx} className="p-3.5 rounded-xl bg-white border border-slate-200/80 text-sm font-bold text-[#050249] flex items-center gap-2.5">
+                        <span className="h-2 w-2 rounded-full bg-[#23d9b0] shrink-0" />
+                        <span>{q}</span>
+                      </div>
+                    ))}
+                  </div>
+
+                  <p className="text-slate-700 text-sm sm:text-base font-semibold">
+                    Spend 20–30 seconds mentally revisiting each positive experience. The goal is to become more intentional about noticing and remembering the good things that happen in everyday life.
+                  </p>
+                </div>
+
+                {/* Exercise 2: Thought Interruption & Replacement */}
+                <div className="p-6 sm:p-8 rounded-2xl sm:rounded-3xl bg-slate-50/90 border border-slate-200/80 shadow-sm space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex items-center gap-3.5">
+                      <div className="h-11 w-11 rounded-xl bg-[#050249] text-[#23d9b0] font-black text-lg flex items-center justify-center shrink-0 shadow-sm">
+                        2
+                      </div>
+                      <h4 className="text-lg sm:text-xl font-black text-[#050249] tracking-tight">
+                        The Thought Interruption &amp; Replacement
+                      </h4>
+                    </div>
+                    <span className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-blue-900 bg-blue-100/80 px-3.5 py-1.5 rounded-full">
+                      <RefreshCw className="h-3.5 w-3.5 text-blue-700" />
+                      3 minutes | Whenever needed
+                    </span>
+                  </div>
+
+                  <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+                    When you notice yourself returning to an unpleasant memory or negative thought, practice these four steps:
+                  </p>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    {THOUGHT_INTERRUPTION_STEPS.map((item) => (
+                      <div key={item.step} className="p-4 rounded-2xl bg-white border border-slate-200/80 space-y-1">
+                        <span className="text-[11px] font-black uppercase tracking-widest text-teal-800">
+                          {item.step}
+                        </span>
+                        <p className="text-sm sm:text-base font-medium text-slate-700 italic">
+                          "{item.prompt}"
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+
+                  <p className="text-slate-700 text-sm sm:text-base font-semibold">
+                    You don't have to deny your experiences. You're practicing choosing where to direct your attention next.
+                  </p>
+                </div>
+
+                {/* Exercise 3: Third-Person Identity Rewiring */}
+                <div className="p-6 sm:p-8 rounded-2xl sm:rounded-3xl bg-slate-50/90 border border-slate-200/80 shadow-sm space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex items-center gap-3.5">
+                      <div className="h-11 w-11 rounded-xl bg-[#050249] text-[#23d9b0] font-black text-lg flex items-center justify-center shrink-0 shadow-sm">
+                        3
+                      </div>
+                      <h4 className="text-lg sm:text-xl font-black text-[#050249] tracking-tight">
+                        Third-Person Identity Rewiring
+                      </h4>
+                    </div>
+                    <span className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-amber-900 bg-amber-100/80 px-3.5 py-1.5 rounded-full">
+                      <MessageCircleHeart className="h-3.5 w-3.5 text-amber-800" />
+                      3 minutes | Daily
+                    </span>
+                  </div>
+
+                  <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+                    The words we use when speaking to ourselves can influence how we view ourselves and our experiences.
+                  </p>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="p-5 rounded-2xl bg-rose-50/70 border border-rose-200/70 space-y-2.5">
+                      <span className="text-xs font-black uppercase tracking-widest text-rose-800">
+                        Instead of repeating:
+                      </span>
+                      <ul className="space-y-2 text-sm sm:text-base text-slate-700">
+                        {OLD_INTERNAL_STATEMENTS.map((s, idx) => (
+                          <li key={idx} className="flex items-start gap-2">
+                            <span className="font-bold text-rose-700">✕</span>
+                            <span>"{s}"</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="p-5 rounded-2xl bg-emerald-50/70 border border-emerald-200/80 space-y-2.5">
+                      <span className="text-xs font-black uppercase tracking-widest text-emerald-800">
+                        Practice a different internal conversation:
+                      </span>
+                      <ul className="space-y-2 text-sm sm:text-base text-slate-700 font-medium">
+                        {NEW_INTERNAL_STATEMENTS.map((s, idx) => (
+                          <li key={idx} className="flex items-start gap-2">
+                            <CheckCircle2 className="h-4 w-4 text-emerald-700 shrink-0 mt-1" />
+                            <span>"{s}"</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div className="p-5 rounded-2xl bg-white border-l-4 border-[#050249] space-y-1.5">
+                    <p className="text-sm sm:text-base text-slate-600">
+                      You can also practice speaking about yourself in the third person:
+                    </p>
+                    <p className="text-base sm:text-lg font-black italic text-[#050249]">
+                      "Daisy is learning to recognize the good in her life."
+                    </p>
+                    <p className="text-xs sm:text-sm text-slate-600">
+                      Use your own name and make these statements personal. The objective is to develop a more encouraging and compassionate internal narrative.
+                    </p>
+                  </div>
+                </div>
+
+                {/* Exercise 4: Morning Mental Priming */}
+                <div className="p-6 sm:p-8 rounded-2xl sm:rounded-3xl bg-slate-50/90 border border-slate-200/80 shadow-sm space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex items-center gap-3.5">
+                      <div className="h-11 w-11 rounded-xl bg-[#050249] text-[#23d9b0] font-black text-lg flex items-center justify-center shrink-0 shadow-sm">
+                        4
+                      </div>
+                      <h4 className="text-lg sm:text-xl font-black text-[#050249] tracking-tight">
+                        Morning Mental Priming
+                      </h4>
+                    </div>
+                    <span className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-amber-950 bg-amber-100 px-3.5 py-1.5 rounded-full">
+                      <Sun className="h-3.5 w-3.5 text-amber-700" />
+                      2 minutes | Every morning
+                    </span>
+                  </div>
+
+                  <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+                    Before checking your phone, take a moment to ask yourself:
+                  </p>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    {MORNING_PRIMING_QUESTIONS.map((q, idx) => (
+                      <div key={idx} className="p-4 rounded-xl bg-white border border-slate-200/80 text-sm font-bold text-[#050249]">
+                        {q}
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="p-5 sm:p-6 rounded-2xl bg-[#050249] text-white space-y-1.5">
+                    <span className="text-[11px] font-black uppercase tracking-widest text-[#23d9b0]">
+                      Finish With This Daily Affirmation
+                    </span>
+                    <p className="text-base sm:text-xl font-black italic leading-snug">
+                      "Today, I will intentionally look for the good. I will not allow yesterday's disappointments to overshadow today's opportunities."
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="h-px w-full bg-slate-100 my-8" />
+
+              {/* Section: A Note About the Goal */}
+              <div className="p-6 sm:p-8 rounded-3xl bg-[#eff6ff]/80 border border-blue-100 space-y-3">
+                <h3 className="text-xl sm:text-2xl font-black text-[#050249] uppercase italic tracking-tight">
+                  A Note About the Goal
+                </h3>
+                <p className="text-slate-700 leading-relaxed">
+                  This challenge is not about forgetting everything difficult that has happened in your life. Some experiences teach us important lessons. Some remind us where we need healthier boundaries. And some simply take time to process.
+                </p>
+                <p className="text-slate-800 font-bold leading-relaxed">
+                  The goal is not to erase the past. It is to stop allowing difficult memories to take up more space in our minds than they deserve.
+                </p>
+                <p className="text-slate-700 leading-relaxed">
+                  We want to learn to remember the good without searching so hard for it, acknowledge the difficult without repeatedly reliving it, and give our present lives the attention they deserve.
+                </p>
+              </div>
+
+              {/* Closing Section: Let's Do This Together */}
+              <div className="p-6 sm:p-8 rounded-3xl bg-[#f0fdf9] border border-teal-200/80 space-y-4">
+                <h3 className="text-xl sm:text-2xl font-black text-[#050249] uppercase italic tracking-tight">
+                  Let's Do This Together!
+                </h3>
+                <p className="text-slate-700 leading-relaxed">
+                  For 21 days this December, let's make a conscious effort to renew our thinking habits. Our founder, Daisy Gonzalez, will be completing the challenge alongside everyone who chooses to participate.
+                </p>
+                <p className="text-slate-700 leading-relaxed">
+                  Follow CEDEXX and our founder's page for encouragement, mental wellness reminders, and updates throughout the challenge. Grab a notebook, set aside a few minutes each day, and invite someone you care about to join you.
+                </p>
+                <p className="text-slate-800 font-bold leading-relaxed">
+                  You don't have to change everything overnight. You just have to start practicing a different way of thinking.
+                </p>
+                <p className="text-[#050249] font-black italic">
+                  Here's to a December filled with intention, gratitude, renewed thinking, and a little more appreciation for the good around us.
+                </p>
+
+                <div className="pt-4 border-t border-teal-200/70 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                  <div>
+                    <p className="text-slate-600 font-medium italic">With intention &amp; care,</p>
+                    <h4 className="text-xl font-black text-[#050249] uppercase tracking-tight italic mt-1">
+                      Daisy Gonzalez
+                    </h4>
+                    <p className="text-xs text-slate-600 font-semibold">
+                      Founder, CEDEXX • <span className="italic text-[#050249]">Better Care. Here. Now.</span>
+                    </p>
+                  </div>
+
+                  <Link
+                    to="/enroll?plan=carenow-mental"
+                    className="inline-flex items-center justify-center gap-2 bg-[#050249] hover:bg-[#0a0668] text-white text-xs font-black uppercase tracking-wider px-6 py-3.5 rounded-xl transition-all shadow-md shrink-0"
+                  >
+                    <span>Explore CEDEXX Mental Wellness</span>
+                    <ArrowRight className="h-3.5 w-3.5 text-[#23d9b0]" />
+                  </Link>
+                </div>
+              </div>
+            </div>
+
+            {/* Embedded Legal Disclaimer */}
+            <div className="bg-slate-900 p-6 flex items-center gap-4 border-t border-white/5">
+              <Shield className="h-4 w-4 text-blue-400 opacity-60 shrink-0" />
+              <p className="text-[10px] text-blue-200/70 uppercase tracking-widest font-black italic">
+                Legal Notice: CEDEXX is a technology and wellness membership platform powered by Lyric Health, not a medical provider. Blog reflections and wellness challenges are for educational and inspirational encouragement and do not replace licensed therapy, medical diagnosis, or clinical treatment. For mental health counseling or medical support, connect with a licensed professional in your Lyric Health portal, or call 988 / 911 in a crisis.
+              </p>
+            </div>
+          </article>
+        ) : activeFounderPost === 'fall-2026' ? (
           <article className="bg-white rounded-[2.5rem] sm:rounded-[3rem] shadow-2xl border border-amber-100/80 overflow-hidden">
             {/* Featured Image */}
             <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-900">
@@ -729,8 +1247,8 @@ export function Blog() {
               <Card
                 key={post.id}
                 onClick={() => {
-                  if (post.isFounderArticle) {
-                    setActiveFounderPost(activeFounderPost === 'fall-2026' ? 'september-2026' : 'fall-2026');
+                  if (post.isFounderArticle && post.founderEditionId) {
+                    setActiveFounderPost(post.founderEditionId);
                     window.scrollTo({ top: 280, behavior: 'smooth' });
                   }
                 }}

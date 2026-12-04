@@ -486,12 +486,38 @@ const PAGE_SCHEMAS = {
     () => ({
       '@context': 'https://schema.org',
       '@type': 'Blog',
-      name: 'CEDEXX Blog — Healthcare Insights & News',
+      name: 'CEDEXX Health & Wholeness Blog — Founder Reflections & Clinical Insights',
       url: 'https://cedexx.net/blog',
       about: {
         '@type': 'MedicalBusiness',
         name: 'CEDEXX'
-      }
+      },
+      blogPost: [
+        {
+          '@type': 'BlogPosting',
+          headline: 'The December Mind Renewal Challenge: 21 Days to a More Positive Mindset',
+          datePublished: '2026-12-01',
+          author: { '@type': 'Person', name: 'Daisy Gonzalez' },
+          url: 'https://cedexx.net/blog?edition=december-2026',
+          image: 'https://cedexx.net/images/december-mind-renewal.jpg'
+        },
+        {
+          '@type': 'BlogPosting',
+          headline: 'Pumpkin Spice & Everything Nice: A Season to Slow Down, Trust More, and Grow Deeper',
+          datePublished: '2026-10-01',
+          author: { '@type': 'Person', name: 'Daisy Gonzalez' },
+          url: 'https://cedexx.net/blog?edition=fall-2026',
+          image: 'https://cedexx.net/images/fall-reflection-pumpkin.jpg'
+        },
+        {
+          '@type': 'BlogPosting',
+          headline: 'True Wellness: Caring for Body, Mind, and Spirit',
+          datePublished: '2026-09-01',
+          author: { '@type': 'Person', name: 'Daisy Gonzalez' },
+          url: 'https://cedexx.net/blog?edition=september-2026',
+          image: 'https://cedexx.net/images/faith-wellness-restoration.jpg'
+        }
+      ]
     }),
     () => buildBreadcrumbList('/blog')
   ],

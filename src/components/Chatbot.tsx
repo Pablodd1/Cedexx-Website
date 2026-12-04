@@ -27,6 +27,8 @@ COMPANY & FOUR PILLARS:
 - Contact: Toll-Free (754) 432-2201, Local Desk (754) 432-2201 (Mon-Fri 9am-6pm EST), Email support@cedexx.net. Active Lyric app members: 1-866-223-8831.
 
 HEALTH BLOG TOPICS & FEATURED REFLECTIONS (/blog):
+- December Mental Wellness Initiative by Founder Daisy Gonzalez: "The December Mind Renewal Challenge: 21 Days to a More Positive Mindset" — explores negativity bias, neuroplasticity, and a 10-15 minute daily practice (Positive Memory Rehearsal, Thought Interruption & Replacement, Third-Person Identity Rewiring, and Morning Mental Priming).
+- Fall Reflection by Founder Daisy Gonzalez: "Pumpkin Spice & Everything Nice" — introduces The P.U.M.P.K.I.N. Practice for slowing down, faith, gratitude, and personal growth.
 - Featured Reflection by Founder & CEO Daisy Gonzalez: "True Wellness: Caring for Body, Mind, and Spirit" (Faith & Wholeness) — reflects on whole-person wellness (body, mind, and spirit) with Scriptures 3 John 1:2, Romans 12:2, Matthew 11:28, and Psalm 23:3 ("He restores my soul"), plus Daily Scripture & Wellness Reflections signup.
 - Pediatric AI Diagnostics: Smartphone acoustic analysis identifying pediatric respiratory issues with 94% accuracy
 - Modern Virtual Care: Over 90% of parents prefer hybrid/virtual models to reduce ER/urgent care stress
@@ -82,7 +84,7 @@ const FALLBACK_RESPONSES: Record<string, string> = {
   'email': "You will receive an immediate receipt from support@cedexx.net, and Lyric Health will send your membership activation email from noreply@getlyric.com within 24 to 48 hours.",
   'app': "Download the Lyric Health app from the App Store or Google Play. After waiting 24-48 hours for activation, tap 'First Time User?' and enter your Last Name, DOB, and ZIP code to locate your membership.",
   'lyric': "Lyric Health is our exclusive telehealth provider. Please note that Lyric activation and communication takes 24 to 48 hours after signup. Active members can also call Lyric Member Services at 1-866-223-8831.",
-  'blog': "Our blog at cedexx.net/blog features Founder Daisy Gonzalez's reflection 'True Wellness: Caring for Body, Mind, and Spirit' alongside articles on pediatric AI respiratory diagnostics, telehealth savings, chronic asthma care, and Miami heat hydration tips!",
+  'blog': "Our blog at cedexx.net/blog features Founder Daisy Gonzalez's new 'December Mind Renewal Challenge: 21 Days to a More Positive Mindset', her Fall Reflection ('The P.U.M.P.K.I.N. Practice'), 'True Wellness: Caring for Body, Mind, and Spirit', plus clinical insights on pediatric AI, telehealth savings, and family health!",
 };
 
 function getFallbackResponse(input: string): string | null {
