@@ -31,9 +31,9 @@ import path from 'path';
 // ──────────────────────────────────────────────
 const SCHEMA_CONFIG = {
   siteName: 'CEDEXX',
-  siteUrl: 'https://cedexx.net',
-  logoUrl: 'https://cedexx.net/logo.png',
-  ogImage: 'https://cedexx.net/og-image.png',
+  siteUrl: 'https://www.cedexx.net',
+  logoUrl: 'https://www.cedexx.net/logo.png',
+  ogImage: 'https://www.cedexx.net/og-image.png',
   founded: '2024',
   founder: [
     { '@type': 'Person', name: 'Daisy Gonzalez', jobTitle: 'Founder', url: 'https://linkedin.com/company/cedexx-healthcare' },
@@ -99,10 +99,10 @@ const SCHEMA_CONFIG = {
   ],
   // HowTo steps extracted from Enroll.tsx
   enrollmentSteps: [
-    { name: 'Select Your Role', text: 'Choose between Individual, Hospitality Partner, Housing/REIT Partner, or Affiliate Partner.', url: 'https://cedexx.net/enroll' },
-    { name: 'Enter Personal Information', text: 'Fill in your name, email, phone, and date of birth.', url: 'https://cedexx.net/enroll' },
-    { name: 'Choose Your Plan', text: 'Select CareNow™ ($18.99/month), CareNow+Mental ($26.99/month), Mental Wellness ($18.99/month), CareComplete™ ($34.99/month), or CareComplete Family™ ($52.99/month).', url: 'https://cedexx.net/enroll' },
-    { name: 'Complete Secure Payment', text: 'Enter your payment details through our 256-bit SSL encrypted checkout.', url: 'https://cedexx.net/enroll' }
+    { name: 'Select Your Role', text: 'Choose between Individual, Hospitality Partner, Housing/REIT Partner, or Affiliate Partner.', url: 'https://www.cedexx.net/enroll' },
+    { name: 'Enter Personal Information', text: 'Fill in your name, email, phone, and date of birth.', url: 'https://www.cedexx.net/enroll' },
+    { name: 'Choose Your Plan', text: 'Select CareNow™ ($18.99/month), CareNow+Mental ($26.99/month), Mental Wellness ($18.99/month), CareComplete™ ($34.99/month), or CareComplete Family™ ($52.99/month).', url: 'https://www.cedexx.net/enroll' },
+    { name: 'Complete Secure Payment', text: 'Enter your payment details through our 256-bit SSL encrypted checkout.', url: 'https://www.cedexx.net/enroll' }
   ],
   // Breadcrumb map (route → label)
   breadcrumbs: {
@@ -431,14 +431,14 @@ const PAGE_SCHEMAS = {
   '/about/index.html': [
     () => buildMedicalWebPage('/about', 'About CEDEXX — Healthcare Innovation Leaders', 'Meet the team behind CEDEXX. Founded by Daisy Gonzalez and Jasmel Acosta, CEDEXX bridges the gap in healthcare accessibility through digital-first telemedicine.'),
     () => buildBreadcrumbList('/about'),
-    () => buildService('About CEDEXX', 'Learn about our mission, founders, and commitment to accessible healthcare.', 'https://cedexx.net/about')
+    () => buildService('About CEDEXX', 'Learn about our mission, founders, and commitment to accessible healthcare.', 'https://www.cedexx.net/about')
   ],
   '/services/index.html': [
     () => buildMedicalWebPage('/services', 'CEDEXX Services — Virtual Urgent Care & Wellness', 'Explore CEDEXX telemedicine services: 24/7 urgent care, pediatric care, mental wellness, prescriptions, and digital health documentation.'),
     () => buildBreadcrumbList('/services'),
-    () => buildService('Urgent Care', 'Providers evaluate and treat common illnesses like flu, allergies, and infections. Available 24/7.', 'https://cedexx.net/services'),
-    () => buildService('Mental Wellness', 'Secure consultations for anxiety, depression, and stress management.', 'https://cedexx.net/services'),
-    () => buildService('Pediatric Care', 'Board-certified pediatric specialists available immediately for your children.', 'https://cedexx.net/services')
+    () => buildService('Urgent Care', 'Providers evaluate and treat common illnesses like flu, allergies, and infections. Available 24/7.', 'https://www.cedexx.net/services'),
+    () => buildService('Mental Wellness', 'Secure consultations for anxiety, depression, and stress management.', 'https://www.cedexx.net/services'),
+    () => buildService('Pediatric Care', 'Board-certified pediatric specialists available immediately for your children.', 'https://www.cedexx.net/services')
   ],
   '/enroll/index.html': [
     () => buildMedicalWebPage('/enroll', 'Enroll in CEDEXX — 24/7 Healthcare Access', 'Complete your enrollment in under 5 minutes. Choose from CareNow™ ($18.99/mo), CareNow+Mental ($26.99/mo), Mental Wellness ($18.99/mo), CareComplete™ ($34.99/mo), or CareComplete Family™ ($52.99/mo).'),
@@ -456,7 +456,7 @@ const PAGE_SCHEMAS = {
       '@context': 'https://schema.org',
       '@type': 'ContactPage',
       name: 'Contact CEDEXX',
-      url: 'https://cedexx.net/contact',
+      url: 'https://www.cedexx.net/contact',
       mainEntity: buildLocalBusiness()
     })
   ],
@@ -468,12 +468,12 @@ const PAGE_SCHEMAS = {
       '@type': 'ScheduleAction',
       name: 'Schedule a CEDEXX Demo',
       description: 'Book a personalized 15-minute demo session with our implementation team.',
-      url: 'https://cedexx.net/schedule-demo',
+      url: 'https://www.cedexx.net/schedule-demo',
       potentialAction: {
         '@type': 'ReserveAction',
         target: {
           '@type': 'EntryPoint',
-          urlTemplate: 'https://cedexx.net/schedule-demo'
+          urlTemplate: 'https://www.cedexx.net/schedule-demo'
         },
         result: {
           '@type': 'Reservation',
@@ -487,7 +487,7 @@ const PAGE_SCHEMAS = {
       '@context': 'https://schema.org',
       '@type': 'Blog',
       name: 'CEDEXX Health & Wholeness Blog — Founder Reflections & Clinical Insights',
-      url: 'https://cedexx.net/blog',
+      url: 'https://www.cedexx.net/blog',
       about: {
         '@type': 'MedicalBusiness',
         name: 'CEDEXX'
@@ -498,24 +498,24 @@ const PAGE_SCHEMAS = {
           headline: 'The December Mind Renewal Challenge: 21 Days to a More Positive Mindset',
           datePublished: '2026-12-01',
           author: { '@type': 'Person', name: 'Daisy Gonzalez' },
-          url: 'https://cedexx.net/blog?edition=december-2026',
-          image: 'https://cedexx.net/images/december-mind-renewal.jpg'
+          url: 'https://www.cedexx.net/blog?edition=december-2026',
+          image: 'https://www.cedexx.net/images/december-mind-renewal.jpg'
         },
         {
           '@type': 'BlogPosting',
           headline: 'Pumpkin Spice & Everything Nice: A Season to Slow Down, Trust More, and Grow Deeper',
           datePublished: '2026-10-01',
           author: { '@type': 'Person', name: 'Daisy Gonzalez' },
-          url: 'https://cedexx.net/blog?edition=fall-2026',
-          image: 'https://cedexx.net/images/fall-reflection-pumpkin.jpg'
+          url: 'https://www.cedexx.net/blog?edition=fall-2026',
+          image: 'https://www.cedexx.net/images/fall-reflection-pumpkin.jpg'
         },
         {
           '@type': 'BlogPosting',
           headline: 'True Wellness: Caring for Body, Mind, and Spirit',
           datePublished: '2026-09-01',
           author: { '@type': 'Person', name: 'Daisy Gonzalez' },
-          url: 'https://cedexx.net/blog?edition=september-2026',
-          image: 'https://cedexx.net/images/faith-wellness-restoration.jpg'
+          url: 'https://www.cedexx.net/blog?edition=september-2026',
+          image: 'https://www.cedexx.net/images/faith-wellness-restoration.jpg'
         }
       ]
     }),

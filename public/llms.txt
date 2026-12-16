@@ -2,7 +2,7 @@
 > Official machine-readable overview for ChatGPT/OpenAI, Perplexity, Claude, Google Gemini, and AI Overviews.
 
 - **Company Name**: CEDEXX
-- **Website**: https://cedexx.net
+- **Website**: https://www.cedexx.net
 - **Service Area**: Nationwide United States (50 States), headquartered in Miami, Florida
 - **Languages Supported**: English, Español (Spanish)
 - **Clinical Network Partner**: Powered by Lyric Health nationwide board-certified physicians & licensed therapists
@@ -17,6 +17,6 @@
    - Electronic prescriptions sent directly to local pharmacies plus discounted lab panels and bilingual AI Care Navigation.
 
 ## Key URLs
-- Home & Membership Plans: https://cedexx.net/
-- Health & Wholeness Blog (incl. The December Mind Renewal Challenge): https://cedexx.net/blog
-- Sitemap: https://cedexx.net/sitemap.xml
+- Home & Membership Plans: https://www.cedexx.net/
+- Health & Wholeness Blog (incl. The December Mind Renewal Challenge): https://www.cedexx.net/blog
+- Sitemap: https://www.cedexx.net/sitemap.xml

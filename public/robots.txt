@@ -26,5 +26,5 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://cedexx.net/sitemap.xml
-# LLM Knowledge Index: https://cedexx.net/llms.txt
+Sitemap: https://www.cedexx.net/sitemap.xml
+# LLM Knowledge Index: https://www.cedexx.net/llms.txt
