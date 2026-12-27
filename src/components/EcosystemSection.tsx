@@ -14,44 +14,14 @@ export const ECOSYSTEM_NODES: EcosystemNode[] = [
     name: 'CEDEXX',
     category: 'National Telehealth',
     tagline: '24/7 Virtual Primary Care & Mental Health',
-    url: 'https://www.cedexx.net',
+    url: 'https://www.cedexx.net/',
     isCurrent: true,
   },
   {
-    name: 'AI Dynamic Pro',
+    name: 'AI Dynamics',
     category: 'Applied AI & Automation',
     tagline: 'Autonomous Voice AI & Workflow Automation',
     url: 'https://www.aidynamic.pro/',
-  },
-  {
-    name: 'PocketScribe',
-    category: 'Clinical AI & HealthTech',
-    tagline: 'Ambient Clinical Documentation & EHR Entry',
-    url: 'https://pocketscribe.online/',
-  },
-  {
-    name: 'Real Estate Dates',
-    category: 'PropTech & Escrow',
-    tagline: 'Contract Milestones & Closing Timeline Intelligence',
-    url: 'https://realestatedates.com/',
-  },
-  {
-    name: 'Chat Building Innovation',
-    category: 'AEC & Construction Tech',
-    tagline: 'AI Blueprint Analysis & Permitting Intelligence',
-    url: 'https://www.chatbuildinginnovation.us/',
-  },
-  {
-    name: 'JAS Miami Method',
-    category: 'Sports & Biometrics',
-    tagline: 'AI Endurance Coaching & Human Performance',
-    url: 'https://jasmiamimethod.fit/',
-  },
-  {
-    name: 'Unitec USA Design',
-    category: 'Design & 3D Engineering',
-    tagline: 'Architectural Millwork & Parametric 3D Drafting',
-    url: 'https://www.unitecusadesign.com/',
   },
   {
     name: 'Medical Billing Miami Beach',
@@ -60,10 +30,46 @@ export const ECOSYSTEM_NODES: EcosystemNode[] = [
     url: 'https://medicalbillingmb.com/',
   },
   {
-    name: '305business',
-    category: 'Venture Advisory',
-    tagline: 'South Florida Business Formation & Advisory',
-    url: 'https://305business-llc.vercel.app/',
+    name: 'HotelRateIntel',
+    category: 'Hospitality AI',
+    tagline: 'Daily Multi-OTA Rate Parity & Direct Booking Recovery',
+    url: 'https://hotelrateintel.com/',
+  },
+  {
+    name: '305 Business',
+    category: 'Business & Ventures',
+    tagline: 'South Florida Business & Venture Marketplace',
+    url: 'https://305business.llc/',
+  },
+  {
+    name: 'Building Innovation AI',
+    category: 'AEC & Construction Tech',
+    tagline: 'AI Blueprint Analysis, 3D Estimation & Contractor Workflows',
+    url: 'https://buildingapp.us/',
+  },
+  {
+    name: 'Innovative Medical Wellness',
+    category: 'Healthcare Practice',
+    tagline: 'Integrative Medical & Wellness Clinic in South Florida',
+    url: 'https://www.innovativemedicalwellness.com/',
+  },
+  {
+    name: 'JAS Miami Method',
+    category: 'Sports & Biometrics',
+    tagline: 'AI Endurance Coaching & Human Performance',
+    url: 'https://jasmiamimethod.fit/',
+  },
+  {
+    name: 'PocketScribe',
+    category: 'Clinical AI & HealthTech',
+    tagline: 'Ambient Clinical Documentation & EHR Entry',
+    url: 'https://pocketscribe.online/',
+  },
+  {
+    name: 'AI Medical Scriber',
+    category: 'Clinical AI Workspace',
+    tagline: 'Secure AI Medical Scribe & SOAP Notes Platform',
+    url: 'https://aimedicalscriber.com/',
   },
 ];
 
@@ -94,7 +100,7 @@ export function EcosystemSection() {
 
           <div className="flex items-center gap-2 text-[11px] text-blue-300/60 font-medium">
             <span className="h-1.5 w-1.5 rounded-full bg-[#23d9b0] animate-pulse" />
-            <span>9 Network Nodes Active</span>
+            <span>10 Network Nodes Active</span>
           </div>
         </div>
 
