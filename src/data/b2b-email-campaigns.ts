@@ -6,7 +6,7 @@ export interface CampaignRecipient {
 }
 
 export interface CampaignTemplate {
-  track: 'family' | 'b2b';
+  track: 'family' | 'b2b' | 'wellness';
   step: number;
   id: string;
   title: string;
@@ -922,5 +922,117 @@ Daisy Gonzalez | Founder & CEO, CEDEXX (Powered by Lyric Health)
 
 ---
 COMPLIANCE DISCLOSURE: CEDEXX is a technology and wellness membership platform, not a medical provider, doctor, or health insurance company. All clinical and behavioral health services are provided independently by licensed professionals in the Lyric Health network. For medical emergencies, call 911.`,
+  },
+];
+
+// ═══════════════════════════════════════════════════════════════════════════
+// TRACK 3: WELLNESS & BLOG NEWSLETTER BROADCASTS
+// Shareable founder wellness initiatives & blog editions for families/subscribers
+// ═══════════════════════════════════════════════════════════════════════════
+const BLOG_DECEMBER_URL = `${CEDEXX_URL}/blog?edition=december-2026`;
+const BLOG_DECEMBER_IMAGE_URL = `${CEDEXX_URL}/images/december-mind-renewal.jpg`;
+const MENTAL_WELLNESS_ENROLL_URL = `${ENROLL_URL}?plan=carenow-mental`;
+
+export const WELLNESS_CAMPAIGN_SEQUENCE: CampaignTemplate[] = [
+  {
+    track: 'wellness',
+    step: 1,
+    id: 'wellness-december-mind-renewal',
+    title: 'December Mind Renewal Challenge: 21 Days to a More Positive Mindset',
+    cadenceLabel: 'December / Year-End Newsletter Broadcast',
+    recommendedDelayDays: 0,
+    angle: 'Founder Mental Wellness Initiative — Negativity Bias, Neuroplasticity & 4 Daily Journal Habits (10–15 min/day)',
+    subject: '21 Days to a More Positive Mindset (Join Daisy’s Mind Renewal Challenge)',
+    altSubject: 'Give the good in your life equal attention — our 21-Day Mind Renewal Guide',
+    preheader: 'Just 10–15 minutes a day with a notebook: 4 simple neuroplasticity habits you can start tonight.',
+    ctaLabel: 'Read the Full 21-Day Challenge Guide',
+    ctaUrl: BLOG_DECEMBER_URL,
+    summary: 'Editorial newsletter announcing CEDEXX Founder Daisy Gonzalez’s 21-Day December Mind Renewal Challenge with exercises 1–4, neuroplasticity context, and $0-copay Mental Wellness membership CTA.',
+    buildHtml: (r) => {
+      const greeting = greetingFor(r);
+      return wrapBrandedEmail({
+        preheader: 'Just 10–15 minutes a day with a notebook: 4 simple neuroplasticity habits you can start tonight.',
+        badge: 'A CEDEXX Mental Wellness Initiative · 21-Day Challenge',
+        headline: 'What if you gave the good in your life as much attention as the difficult things?',
+        ctaLabel: 'Read the Full 21-Day Challenge Guide',
+        ctaUrl: BLOG_DECEMBER_URL,
+        secondaryCtaLabel: 'Explore CEDEXX Mental Wellness ($0 Therapy Visits)',
+        secondaryCtaUrl: MENTAL_WELLNESS_ENROLL_URL,
+        psText: 'Our founder, Daisy Gonzalez, is completing this 21-day practice alongside you—start Day 1 tonight and forward this guide to someone you care about!',
+        bodyHtml: `
+          <div style="margin:0 0 18px 0;border-radius:14px;overflow:hidden;border:1px solid #e2e8f0;">
+            <img src="${BLOG_DECEMBER_IMAGE_URL}" alt="The December Mind Renewal Challenge — Open journal and mug beside winter window" width="528" style="display:block;width:100%;max-width:528px;height:auto;border:0;" />
+          </div>
+
+          <p style="margin:0 0 14px 0;">${greeting}</p>
+          <p style="margin:0 0 14px 0;">
+            As we close out the year, it is easy for disappointments, mistakes, or exhausting conversations to come to mind faster than the good moments do. Psychologists call that natural pull <strong>negativity bias</strong>—our brains simply give more attention to painful experiences than positive ones.
+          </p>
+          <p style="margin:0 0 16px 0;">
+            But here is the encouraging truth: through <strong>neuroplasticity</strong>, our brains can adapt and build new thinking habits throughout life. That is why we launched <strong>The December Mind Renewal Challenge: 21 Days to a More Positive Mindset</strong>.
+          </p>
+
+          <div style="background-color:#050249;color:#ffffff;border-radius:14px;padding:20px 22px;margin:18px 0;">
+            <p style="margin:0 0 12px 0;color:#23d9b0;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:0.9px;">
+              Your Daily 21-Day Practice (10–15 Minutes &amp; a Notebook):
+            </p>
+            <table width="100%" cellpadding="0" cellspacing="0" border="0" style="font-size:13.5px;color:#e2e8f0;line-height:1.6;">
+              <tr>
+                <td valign="top" width="24" style="padding-bottom:10px;color:#23d9b0;font-weight:900;">1.</td>
+                <td style="padding-bottom:10px;"><strong style="color:#ffffff;">The Positive Memory Rehearsal (5 min | Evening):</strong> Write down 3 good things from your day and spend 20–30 seconds mentally revisiting how each felt and why you are grateful for it.</td>
+              </tr>
+              <tr>
+                <td valign="top" width="24" style="padding-bottom:10px;color:#23d9b0;font-weight:900;">2.</td>
+                <td style="padding-bottom:10px;"><strong style="color:#ffffff;">Thought Interruption &amp; Replacement (3 min | Anytime):</strong> Practice four quick steps—<em>Recognize &rarr; Separate &rarr; Reframe &rarr; Redirect</em>.</td>
+              </tr>
+              <tr>
+                <td valign="top" width="24" style="padding-bottom:10px;color:#23d9b0;font-weight:900;">3.</td>
+                <td style="padding-bottom:10px;"><strong style="color:#ffffff;">Third-Person Identity Rewiring (3 min | Daily):</strong> Replace harsh self-talk with encouraging truths—or try your own name in the third person (e.g., <em>"Daisy is learning to recognize the good in her life."</em>).</td>
+              </tr>
+              <tr>
+                <td valign="top" width="24" style="color:#23d9b0;font-weight:900;">4.</td>
+                <td><strong style="color:#ffffff;">Morning Mental Priming (2 min | Before your phone):</strong> Ask 3 grounding questions and finish with your daily affirmation.</td>
+              </tr>
+            </table>
+          </div>
+
+          <div style="background-color:#f0fdf9;border-left:4px solid #23d9b0;padding:14px 18px;border-radius:0 12px 12px 0;margin:16px 0;">
+            <p style="margin:0 0 4px 0;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.8px;color:#0f766e;">
+              Daily Morning Affirmation
+            </p>
+            <p style="margin:0;font-size:14.5px;font-weight:700;font-style:italic;color:#050249;line-height:1.5;">
+              "Today, I will intentionally look for the good. I will not allow yesterday’s disappointments to overshadow today’s opportunities."
+            </p>
+          </div>
+
+          <p style="margin:0;font-size:14px;color:#475569;">
+            <strong>Want professional mental wellness support alongside your daily practice?</strong> CEDEXX connects individuals, couples, teens, and families (up to 7 members) with licensed virtual therapists and counselors at <strong>$0 additional therapy session fees</strong>, plus 24/7 crisis support—with plans starting at $18.99/mo.
+          </p>
+        `,
+      });
+    },
+    buildPlainText: (r) => `${greetingFor(r)}
+
+What if you made a commitment to give the good in your life as much attention as you've given the difficult things?
+
+As we close out the year, disappointments and hard moments often come to mind faster than good memories—a natural tendency called negativity bias. Through neuroplasticity, however, our brains can adapt and build healthier thinking patterns at any stage of life.
+
+That is why we launched The December Mind Renewal Challenge: 21 Days to a More Positive Mindset, and Founder Daisy Gonzalez is participating alongside you!
+
+Your Daily 21-Day Practice (10-15 minutes a day with a notebook):
+1. The Positive Memory Rehearsal (5 min | Evening): Write down 3 good things from your day and spend 20-30 seconds revisiting how each felt and why you are grateful.
+2. The Thought Interruption & Replacement (3 min | Whenever needed): Recognize -> Separate -> Reframe -> Redirect.
+3. Third-Person Identity Rewiring (3 min | Daily): Practice an encouraging internal conversation using your own name (e.g., "Daisy is learning to recognize the good in her life.").
+4. Morning Mental Priming (2 min | Before checking your phone): Set your intention and finish with: "Today, I will intentionally look for the good. I will not allow yesterday's disappointments to overshadow today's opportunities."
+
+Read the Full 21-Day Guide: ${BLOG_DECEMBER_URL}
+Explore CEDEXX Mental Wellness ($0 Therapy Session Fees): ${MENTAL_WELLNESS_ENROLL_URL}
+
+With intention & care,
+Daisy Gonzalez | Founder & CEO, CEDEXX
+(754) 432-2201 | daisy@cedexx.net
+
+---
+COMPLIANCE DISCLOSURE: CEDEXX is a technology and wellness membership platform, not a medical provider, doctor, or health insurance company. CEDEXX does not practice medicine, give medical advice, diagnose conditions, or prescribe medications. All clinical and behavioral health services are provided independently by licensed professionals in the Lyric Health network. For medical emergencies, call 911 immediately.`,
   },
 ];

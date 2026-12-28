@@ -6,7 +6,7 @@ import {
   Calendar, Package, Clock, CheckCircle2, AlertCircle, PhoneCall,
   Voicemail, BarChart3, Eye, Globe, Monitor, Smartphone, TrendingUp, Send
 } from 'lucide-react';
-import { B2B_CAMPAIGN_SEQUENCE, FAMILY_CAMPAIGN_SEQUENCE } from '../data/b2b-email-campaigns';
+import { B2B_CAMPAIGN_SEQUENCE, FAMILY_CAMPAIGN_SEQUENCE, WELLNESS_CAMPAIGN_SEQUENCE } from '../data/b2b-email-campaigns';
 
 // ─── Types ───
 interface Member {
@@ -877,9 +877,9 @@ function AnalyticsTab({ stats, topPages, topReferrers, devices, browsers, osList
   );
 }
 
-// ─── 5 Email Campaigns Tab Component (Family & B2B Sequences) ───
+// ─── Email Campaigns Tab Component (Family, B2B & Wellness Broadcasts) ───
 function CampaignsTab({ password }: { password: string }) {
-  const [selectedTrack, setSelectedTrack] = useState<'family' | 'b2b'>('family');
+  const [selectedTrack, setSelectedTrack] = useState<'family' | 'b2b' | 'wellness'>('family');
   const [selectedStep, setSelectedStep] = useState<number>(1);
   const [sampleFirstName, setSampleFirstName] = useState<string>('Maria');
   const [sampleCompany, setSampleCompany] = useState<string>('Your Organization');
@@ -889,10 +889,15 @@ function CampaignsTab({ password }: { password: string }) {
   const [sendResult, setSendResult] = useState<any>(null);
   const [sendError, setSendError] = useState<string>('');
 
-  const activeSequence = selectedTrack === 'family' ? FAMILY_CAMPAIGN_SEQUENCE : B2B_CAMPAIGN_SEQUENCE;
+  const activeSequence =
+    selectedTrack === 'family'
+      ? FAMILY_CAMPAIGN_SEQUENCE
+      : selectedTrack === 'b2b'
+        ? B2B_CAMPAIGN_SEQUENCE
+        : WELLNESS_CAMPAIGN_SEQUENCE;
   const activeCampaign = activeSequence.find(c => c.step === selectedStep) || activeSequence[0];
   const previewHtml = activeCampaign.buildHtml({
-    email: selectedTrack === 'family' ? 'family@example.com' : 'prospect@organization.org',
+    email: selectedTrack === 'b2b' ? 'prospect@organization.org' : 'family@example.com',
     first_name: sampleFirstName,
     company: sampleCompany,
   });
@@ -973,6 +978,24 @@ function CampaignsTab({ password }: { password: string }) {
         >
           🏢 For Companies, Schools &amp; Communities — 5 B2B Follow-Up Emails
         </button>
+        <button
+          type="button"
+          onClick={() => {
+            setSelectedTrack('wellness');
+            setSelectedStep(1);
+            setSampleFirstName('Maria');
+            setCustomSubject('');
+            setSendResult(null);
+            setSendError('');
+          }}
+          className={`flex-1 py-3 px-5 rounded-xl font-black text-xs uppercase tracking-widest transition-all ${
+            selectedTrack === 'wellness'
+              ? 'bg-[#050249] text-white shadow-md'
+              : 'bg-slate-50 text-slate-600 hover:bg-slate-100'
+          }`}
+        >
+          🧠 Wellness Newsletters — December Mind Renewal
+        </button>
       </div>
 
       {/* Top Cadence Strategy Banner */}
@@ -982,32 +1005,50 @@ function CampaignsTab({ password }: { password: string }) {
             <span className="inline-block bg-[#23d9b0]/20 text-[#23d9b0] text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full mb-2">
               {selectedTrack === 'family'
                 ? 'Family Wellness 5-Email Follow-Up Sequence (Up to 7 Family Members Included)'
-                : 'B2B Enterprise, Institutional & Community Outreach Engine'}
+                : selectedTrack === 'b2b'
+                  ? 'B2B Enterprise, Institutional & Community Outreach Engine'
+                  : 'CEDEXX Mental Wellness & Founder Blog Broadcasts'}
             </span>
             <h2 className="text-xl md:text-2xl font-black italic tracking-tight">
               {selectedTrack === 'family'
                 ? '5 Clear Family Follow-Up Emails — Exact CEDEXX Services & Benefits'
-                : '5-Touch Follow-Up Sequence (Optimal 5–7 Day Cadence)'}
+                : selectedTrack === 'b2b'
+                  ? '5-Touch Follow-Up Sequence (Optimal 5–7 Day Cadence)'
+                  : 'The December Mind Renewal Challenge — Subscriber & Community Newsletter'}
             </h2>
             <p className="text-blue-200 text-xs md:text-sm mt-1 max-w-3xl leading-relaxed">
               {selectedTrack === 'family'
                 ? 'Each email highlights one clear, high-impact family benefit: (1) 24/7 Urgent Care & Pediatrics for up to 7 members at $18.99/mo ($0 copay, acute RX, school/work notes) → (2) Unlimited Family Therapy & Mental Wellness (+$8/mo bundle or $18.99/mo standalone) → (3) CareComplete Family ($52.99/mo) with Dedicated PCP, $0 Annual Lab Panel & 237+ $0 Medications → (4) Side-by-Side 5-Plan Comparison & 24–48hr Activation → (5) Personal Founder Invite from Daisy Gonzalez.'
-                : 'Designed for School Districts, Public Agencies, Employers, Multifamily/Housing Groups, and Associations. Each email uses a distinct executive angle (Problem Disruption → 4 Ecosystems → Volume Pricing ROI → Turnkey 24–48h Rollout → Reply 1-2-3 Pilot Close).'}
+                : selectedTrack === 'b2b'
+                  ? 'Designed for School Districts, Public Agencies, Employers, Multifamily/Housing Groups, and Associations. Each email uses a distinct executive angle (Problem Disruption → 4 Ecosystems → Volume Pricing ROI → Turnkey 24–48h Rollout → Reply 1-2-3 Pilot Close).'
+                  : 'Features the 21-Day Mind Renewal Challenge blog edition (Negativity Bias vs. Neuroplasticity + 4 daily 10–15 minute journaling practices), direct blog link, and $0-copay CEDEXX Mental Wellness CTA.'}
             </p>
           </div>
           <div className="bg-white/10 rounded-2xl p-4 text-xs space-y-1 shrink-0 border border-white/10">
-            <div className="font-black text-[#23d9b0] uppercase tracking-wider">Best Send Windows (EST)</div>
-            <div>• <strong>Email 1:</strong> Day 1 (Week 1)</div>
-            <div>• <strong>Email 2:</strong> Day 6 (Week 2)</div>
-            <div>• <strong>Email 3:</strong> Day 12 (Week 3)</div>
-            <div>• <strong>Email 4:</strong> Day 18 (Week 4)</div>
-            <div>• <strong>Email 5:</strong> Day 25 (Week 5)</div>
+            <div className="font-black text-[#23d9b0] uppercase tracking-wider">
+              {selectedTrack === 'wellness' ? 'Newsletter Details' : 'Best Send Windows (EST)'}
+            </div>
+            {selectedTrack === 'wellness' ? (
+              <>
+                <div>• <strong>Blog Link:</strong> /blog?edition=december-2026</div>
+                <div>• <strong>Goal:</strong> 21-Day Practice Signups</div>
+                <div>• <strong>CTA:</strong> Mental Wellness ($0 Therapy)</div>
+              </>
+            ) : (
+              <>
+                <div>• <strong>Email 1:</strong> Day 1 (Week 1)</div>
+                <div>• <strong>Email 2:</strong> Day 6 (Week 2)</div>
+                <div>• <strong>Email 3:</strong> Day 12 (Week 3)</div>
+                <div>• <strong>Email 4:</strong> Day 18 (Week 4)</div>
+                <div>• <strong>Email 5:</strong> Day 25 (Week 5)</div>
+              </>
+            )}
           </div>
         </div>
       </div>
 
-      {/* Step Selector (1 to 5) */}
-      <div className="grid grid-cols-1 md:grid-cols-5 gap-3">
+      {/* Step Selector */}
+      <div className={`grid grid-cols-1 ${activeSequence.length > 1 ? 'md:grid-cols-5' : 'md:grid-cols-1'} gap-3`}>
         {activeSequence.map((c) => {
           const isSelected = c.step === selectedStep;
           return (
@@ -1053,7 +1094,9 @@ function CampaignsTab({ password }: { password: string }) {
           <div className="bg-white rounded-3xl p-6 shadow-md border border-slate-100 space-y-4">
             <div>
               <span className="text-[10px] font-black uppercase tracking-widest text-[#23d9b0] bg-[#050249] px-2.5 py-1 rounded-full">
-                Step {activeCampaign.step} Strategy ({selectedTrack === 'family' ? 'Family Track' : 'B2B Track'})
+                {selectedTrack === 'wellness'
+                  ? 'Newsletter Broadcast (Wellness Track)'
+                  : `Step ${activeCampaign.step} Strategy (${selectedTrack === 'family' ? 'Family Track' : 'B2B Track'})`}
               </span>
               <h3 className="text-lg font-black text-[#050249] mt-2">{activeCampaign.title}</h3>
               <p className="text-xs text-slate-500 font-semibold mt-0.5">{activeCampaign.angle}</p>
@@ -1167,7 +1210,7 @@ function CampaignsTab({ password }: { password: string }) {
             <div className="flex items-center justify-between pb-4 mb-4 border-b border-slate-100">
               <div>
                 <span className="text-[10px] font-black uppercase tracking-widest text-slate-400 block">
-                  Live HTML Email Preview ({selectedTrack === 'family' ? 'Family Sequence' : 'B2B Sequence'})
+                  Live HTML Email Preview ({selectedTrack === 'family' ? 'Family Sequence' : selectedTrack === 'b2b' ? 'B2B Sequence' : 'Wellness Newsletter'})
                 </span>
                 <h4 className="font-black text-[#050249] text-sm">
                   Subject: {customSubject.trim() || activeCampaign.subject}
