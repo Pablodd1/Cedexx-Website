@@ -57,13 +57,15 @@ export function Layout() {
     };
   }, []);
 
-  // SEO: Dynamic Title/Meta update when language changes
+  // Keep <html lang> in sync; RouteSEO owns per-route canonical/title/meta
   useEffect(() => {
-    document.title = t('seo.title');
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) metaDesc.setAttribute('content', t('seo.description'));
     document.documentElement.lang = lang;
-  }, [lang, t]);
+    if (location.pathname === '/' && lang !== 'en') {
+      document.title = t('seo.title');
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc) metaDesc.setAttribute('content', t('seo.description'));
+    }
+  }, [lang, t, location.pathname]);
 
   return (
     <div className="min-h-screen flex flex-col bg-white font-sans text-slate-800 selection:bg-blue-100 overflow-x-hidden">

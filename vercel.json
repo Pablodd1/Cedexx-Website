@@ -6,6 +6,20 @@
   ],
   "rewrites": [
     { "source": "/admin", "destination": "/admin.html" },
+    { "source": "/services", "destination": "/services.html" },
+    { "source": "/pricing", "destination": "/pricing.html" },
+    { "source": "/enroll", "destination": "/enroll.html" },
+    { "source": "/member-registration", "destination": "/member-registration.html" },
+    { "source": "/about", "destination": "/about.html" },
+    { "source": "/corporate", "destination": "/corporate.html" },
+    { "source": "/partners", "destination": "/partners.html" },
+    { "source": "/schedule-demo", "destination": "/schedule-demo.html" },
+    { "source": "/faq", "destination": "/faq.html" },
+    { "source": "/blog", "destination": "/blog.html" },
+    { "source": "/contact", "destination": "/contact.html" },
+    { "source": "/press-release", "destination": "/press-release.html" },
+    { "source": "/terms", "destination": "/terms.html" },
+    { "source": "/privacy", "destination": "/privacy.html" },
     { "source": "/((?!api/|assets/|.*\\..*).*)", "destination": "/index.html" }
   ],
   "headers": [

@@ -23,6 +23,7 @@ import { DeleteMyData } from './pages/DeleteMyData';
 import MemberRegistration from './pages/PatientRegistration';
 import { LanguageProvider } from './context/LanguageContext';
 import { Splash } from './components/Splash';
+import { RouteSEO } from './components/RouteSEO';
 
 export default function App() {
   const [showSplash, setShowSplash] = useState(() => {
@@ -37,8 +38,9 @@ export default function App() {
   return (
     <LanguageProvider>
       {showSplash && <Splash onFinish={() => setShowSplash(false)} />}
-      <div className={showSplash ? 'hidden' : 'block'}>
+      <div className={showSplash ? 'max-h-screen overflow-hidden' : 'block'}>
         <BrowserRouter>
+          <RouteSEO />
           <Routes>
             <Route path="/admin" element={<AdminDashboard />} />
             <Route path="/delete-my-data" element={<DeleteMyData />} />

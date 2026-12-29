@@ -66,8 +66,53 @@ if (fs.existsSync(CONFIG_SRC)) {
   console.log('✅ Copied agentic-config.js → dist/agentic-config.js');
 }
 
-// 5. Verify key pages have schema
+// 4b. Generate per-route static HTML shells with self-referencing canonicals for non-JS crawlers
+const ROUTES_PATH = path.join(ROOT, 'src', 'data', 'seo-routes.json');
 const indexHtml = path.join(DIST, 'index.html');
+const escapeAttr = (str) =>
+  String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+
+if (fs.existsSync(ROUTES_PATH) && fs.existsSync(indexHtml)) {
+  const routes = JSON.parse(fs.readFileSync(ROUTES_PATH, 'utf8'));
+  const baseHtml = fs.readFileSync(indexHtml, 'utf8');
+  const SITE_URL = 'https://www.cedexx.net';
+  let generatedCount = 0;
+
+  for (const [routePath, meta] of Object.entries(routes)) {
+    if (routePath === '/') continue;
+    const slug = routePath.replace(/^\/+|\/+$/g, '');
+    if (!slug) continue;
+
+    const canonicalUrl = `${SITE_URL}/${slug}`;
+    const safeTitle = escapeAttr(meta.title);
+    const safeDesc = escapeAttr(meta.description);
+    const safeH1 = escapeAttr(meta.h1 || meta.title);
+    const safeSummary = escapeAttr(meta.summary || meta.description);
+
+    let html = baseHtml
+      .replace(/<title>[\s\S]*?<\/title>/i, `<title>${safeTitle}</title>`)
+      .replace(/<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i, `<meta name="description" content="${safeDesc}" />`)
+      .replace(/<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i, `<link rel="canonical" href="${canonicalUrl}" />`)
+      .replace(/<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:url" content="${canonicalUrl}" />`)
+      .replace(/<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:title" content="${safeTitle}" />`)
+      .replace(/<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/i, `<meta property="og:description" content="${safeDesc}" />`)
+      .replace(/<meta\s+property="twitter:title"\s+content="[^"]*"\s*\/?>/i, `<meta property="twitter:title" content="${safeTitle}" />`)
+      .replace(/<meta\s+property="twitter:description"\s+content="[^"]*"\s*\/?>/i, `<meta property="twitter:description" content="${safeDesc}" />`)
+      .replace(/<h1>[\s\S]*?<\/h1>/i, `<h1>${safeH1}</h1>`)
+      .replace(/(<h1>[\s\S]*?<\/h1>\s*<p>)[\s\S]*?(<\/p>)/i, `$1${safeSummary}$2`);
+
+    const outFile = path.join(DIST, `${slug}.html`);
+    fs.writeFileSync(outFile, html, 'utf8');
+    generatedCount++;
+  }
+  console.log(`✅ Generated ${generatedCount} static route HTML shells with self-referencing canonicals`);
+}
+
+// 5. Verify key pages have schema
 if (fs.existsSync(indexHtml)) {
   const content = fs.readFileSync(indexHtml, 'utf8');
   const hasSchema = content.includes('"@context":"https://schema.org"') || 

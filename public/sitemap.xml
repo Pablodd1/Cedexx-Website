@@ -7,7 +7,7 @@
   <!-- Homepage -->
   <url>
     <loc>https://www.cedexx.net/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -15,7 +15,7 @@
   <!-- Core Services & Lyric Health Telehealth -->
   <url>
     <loc>https://www.cedexx.net/services</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -23,29 +23,22 @@
   <!-- Membership Plans & Pricing -->
   <url>
     <loc>https://www.cedexx.net/pricing</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 
-  <!-- Enrollment & Patient Registration -->
+  <!-- Enrollment & Member Registration -->
   <url>
     <loc>https://www.cedexx.net/enroll</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 
   <url>
     <loc>https://www.cedexx.net/member-registration</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://www.cedexx.net/patient-registration</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -53,7 +46,7 @@
   <!-- About & Mission -->
   <url>
     <loc>https://www.cedexx.net/about</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -61,7 +54,7 @@
   <!-- Corporate & Enterprise Solutions -->
   <url>
     <loc>https://www.cedexx.net/corporate</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -69,7 +62,7 @@
   <!-- Strategic Partnerships -->
   <url>
     <loc>https://www.cedexx.net/partners</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -77,30 +70,31 @@
   <!-- Schedule Demo -->
   <url>
     <loc>https://www.cedexx.net/schedule-demo</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
 
+  <!-- Frequently Asked Questions -->
+  <url>
+    <loc>https://www.cedexx.net/faq</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 
   <!-- Blog & Insights -->
   <url>
     <loc>https://www.cedexx.net/blog</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.cedexx.net/blog?edition=december-2026</loc>
-    <lastmod>2026-12-16</lastmod>
-    <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <!-- Contact Us -->
   <url>
     <loc>https://www.cedexx.net/contact</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -108,7 +102,7 @@
   <!-- Press Release -->
   <url>
     <loc>https://www.cedexx.net/press-release</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -116,14 +110,14 @@
   <!-- Terms of Service & Privacy Policy -->
   <url>
     <loc>https://www.cedexx.net/terms</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
 
   <url>
     <loc>https://www.cedexx.net/privacy</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>

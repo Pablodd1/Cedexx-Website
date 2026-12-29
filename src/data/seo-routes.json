@@ -1,0 +1,137 @@
+{
+  "/": {
+    "title": "CEDEXX | 24/7 Virtual Primary Care & Telehealth Powered by Lyric Health",
+    "description": "CEDEXX provides 24/7 unlimited virtual primary care, urgent care, mental wellness, and prescriptions powered by Lyric Health's nationwide provider network. No insurance required.",
+    "h1": "CEDEXX — 24/7 Virtual Primary Care, Urgent Care & Mental Wellness Powered by Lyric Health",
+    "summary": "Nationwide 24/7 unlimited virtual urgent care, primary care, pediatric consultations, mental wellness support, and electronic prescriptions across all 50 U.S. states with no health insurance required and $0 consultation copays.",
+    "lastmod": "2026-12-29",
+    "changefreq": "daily",
+    "priority": "1.0"
+  },
+  "/services": {
+    "title": "Telehealth Services | 24/7 Urgent Care, Primary Care & Therapy — CEDEXX",
+    "description": "Explore CEDEXX virtual healthcare services powered by Lyric Health: 24/7 urgent care, primary care, pediatric visits, mental wellness therapy, and electronic prescriptions with $0 copays.",
+    "h1": "CEDEXX Virtual Healthcare Services",
+    "summary": "Access board-certified U.S. physicians 24/7/365 via phone or video for virtual urgent care, primary care, pediatric consultations, confidential mental wellness therapy, and non-controlled electronic prescriptions sent to your local pharmacy.",
+    "lastmod": "2026-12-29",
+    "changefreq": "weekly",
+    "priority": "0.9"
+  },
+  "/pricing": {
+    "title": "Membership Pricing | Affordable Telehealth Plans from $18.99/mo — CEDEXX",
+    "description": "Compare transparent CEDEXX telehealth membership plans starting at $18.99/month with $0 consultation copays and no insurance required. Family coverage available for up to 7 dependents.",
+    "h1": "CEDEXX Telehealth Membership Plans & Pricing",
+    "summary": "Choose transparent monthly membership coverage: CareNow ($18.99/mo), Mental Wellness ($18.99/mo), CareNow + Mental ($26.99/mo), CareComplete ($34.99/mo), or CareComplete Family ($52.99/mo for up to 7 dependents).",
+    "lastmod": "2026-12-29",
+    "changefreq": "weekly",
+    "priority": "0.9"
+  },
+  "/enroll": {
+    "title": "Enroll Online | Start 24/7 Virtual Care Access Today — CEDEXX",
+    "description": "Enroll in a CEDEXX telehealth membership in minutes. No insurance required, $0 consultation copays, and nationwide 24/7 doctor access powered by Lyric Health.",
+    "h1": "Enroll in CEDEXX Virtual Care",
+    "summary": "Select your individual, family, hospitality, or housing plan and activate 24/7 virtual access to board-certified Lyric Health clinicians across all 50 states.",
+    "lastmod": "2026-12-29",
+    "changefreq": "weekly",
+    "priority": "0.9"
+  },
+  "/member-registration": {
+    "title": "Member Registration | CEDEXX Resident Enrollment",
+    "description": "Complete your CEDEXX resident or group telehealth membership registration securely. Powered by Lyric Health across all 50 U.S. states.",
+    "h1": "CEDEXX Member Registration",
+    "summary": "Register or update your household telehealth membership powered by Lyric Health. Available in English and Spanish with HIPAA-compliant handling.",
+    "lastmod": "2026-12-29",
+    "changefreq": "weekly",
+    "priority": "0.8"
+  },
+  "/about": {
+    "title": "About CEDEXX | Our Mission & Virtual Care Leadership",
+    "description": "Learn about CEDEXX's mission to make 24/7 virtual primary care, urgent care, and mental wellness accessible and affordable nationwide without insurance barriers.",
+    "h1": "About CEDEXX",
+    "summary": "Headquartered in Miami, Florida and serving all 50 states, CEDEXX partners with Lyric Health to deliver affordable, bilingual, HIPAA-compliant virtual healthcare for families and organizations.",
+    "lastmod": "2026-12-29",
+    "changefreq": "monthly",
+    "priority": "0.8"
+  },
+  "/corporate": {
+    "title": "Corporate & Employer Telehealth Solutions — CEDEXX",
+    "description": "Offer 24/7 virtual primary care, urgent care, and mental wellness benefits to employees, multifamily residents, and hospitality teams with CEDEXX.",
+    "h1": "Corporate & Organizational Telehealth Solutions",
+    "summary": "Give employees, residents, and guests round-the-clock virtual care access with predictable flat monthly membership pricing and zero consultation copays.",
+    "lastmod": "2026-12-29",
+    "changefreq": "monthly",
+    "priority": "0.8"
+  },
+  "/partners": {
+    "title": "Strategic Partnerships | Hospitality, Housing & Healthcare — CEDEXX",
+    "description": "Partner with CEDEXX to bring 24/7 virtual healthcare powered by Lyric Health to hotels, multifamily communities, employers, and affiliate networks.",
+    "h1": "Partner With CEDEXX",
+    "summary": "Collaborate with CEDEXX to provide turnkey virtual care benefits for hospitality guests, residential communities, employer groups, and strategic affiliates.",
+    "lastmod": "2026-12-29",
+    "changefreq": "monthly",
+    "priority": "0.7"
+  },
+  "/schedule-demo": {
+    "title": "Schedule a Demo | See CEDEXX Virtual Care in Action",
+    "description": "Book a personalized walkthrough of CEDEXX telehealth memberships for your family, company, hotel, or residential community.",
+    "h1": "Schedule a CEDEXX Demo",
+    "summary": "Request a short live walkthrough with our Miami-based team to review membership plans, bilingual onboarding, and Lyric Health virtual care access.",
+    "lastmod": "2026-12-29",
+    "changefreq": "monthly",
+    "priority": "0.7"
+  },
+  "/faq": {
+    "title": "Frequently Asked Questions | Telehealth Membership Help — CEDEXX",
+    "description": "Get clear answers about CEDEXX 24/7 virtual care, pricing, insurance requirements, family dependent coverage, prescriptions, and HIPAA privacy.",
+    "h1": "CEDEXX Frequently Asked Questions",
+    "summary": "Find quick answers about joining CEDEXX, seeing a Lyric Health doctor in under 15 minutes, covering up to 7 dependents, electronic prescriptions, and HIPAA-compliant privacy.",
+    "lastmod": "2026-12-29",
+    "changefreq": "monthly",
+    "priority": "0.8"
+  },
+  "/blog": {
+    "title": "Health & Wholeness Blog | Telehealth Insights — CEDEXX",
+    "description": "Read CEDEXX articles on mental wellness, preventive family health, mindset renewal, and making virtual care part of everyday life.",
+    "h1": "CEDEXX Health & Wholeness Blog",
+    "summary": "Explore founder reflections, wellness challenges, and practical guidance on preventive care, mental wellness, and virtual healthcare.",
+    "lastmod": "2026-12-29",
+    "changefreq": "weekly",
+    "priority": "0.8"
+  },
+  "/contact": {
+    "title": "Contact CEDEXX | 24/7 Support & Inquiries",
+    "description": "Contact CEDEXX at support@cedexx.net or +1-754-432-2201 for telehealth membership support, corporate plans, or partnership inquiries.",
+    "h1": "Contact CEDEXX",
+    "summary": "Reach our support team by email at support@cedexx.net or phone at +1-754-432-2201 for English and Spanish assistance.",
+    "lastmod": "2026-12-29",
+    "changefreq": "monthly",
+    "priority": "0.6"
+  },
+  "/press-release": {
+    "title": "Press & News | CEDEXX Virtual Care Announcements",
+    "description": "Official CEDEXX announcements covering nationwide 24/7 telehealth access, partnerships, and platform milestones.",
+    "h1": "CEDEXX Press Releases",
+    "summary": "Read official news and platform updates from CEDEXX regarding virtual primary care, mental wellness, and nationwide healthcare accessibility.",
+    "lastmod": "2026-12-29",
+    "changefreq": "monthly",
+    "priority": "0.6"
+  },
+  "/terms": {
+    "title": "Terms of Service — CEDEXX",
+    "description": "Review the CEDEXX Terms of Service covering telehealth membership policies, billing, and use of our platform powered by Lyric Health.",
+    "h1": "CEDEXX Terms of Service",
+    "summary": "Membership terms, clinical network disclosures, billing policies, and platform usage guidelines for CEDEXX.",
+    "lastmod": "2026-12-29",
+    "changefreq": "monthly",
+    "priority": "0.5"
+  },
+  "/privacy": {
+    "title": "Privacy Policy | HIPAA Compliance — CEDEXX",
+    "description": "Learn how CEDEXX protects your personal and health information using encrypted, HIPAA-compliant systems and privacy-first controls.",
+    "h1": "CEDEXX Privacy Policy",
+    "summary": "Details on data protection, HIPAA-compliant handling of health consultations, cookie preferences, and your privacy rights with CEDEXX.",
+    "lastmod": "2026-12-29",
+    "changefreq": "monthly",
+    "priority": "0.5"
+  }
+}
