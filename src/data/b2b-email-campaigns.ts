@@ -159,6 +159,10 @@ function wrapBrandedEmail({
               <p style="margin:10px 0 0 0;color:#94a3b8;font-size:10px;line-height:1.5;text-align:left;border-top:1px solid #e2e8f0;padding-top:10px;">
                 <strong>IMPORTANT COMPLIANCE &amp; NON-PROVIDER DISCLOSURE:</strong> CEDEXX is a technology and wellness membership platform, <strong>not a medical provider, doctor, or health insurance company</strong>. CEDEXX does not practice medicine, give medical advice, diagnose conditions, or prescribe medications. All clinical, medical, and behavioral health services are provided independently by licensed healthcare professionals in the <strong>Lyric Health</strong> nationwide network, solely at the treating clinician’s professional judgment (no controlled substances are prescribed). This platform is not for medical emergencies—if you are experiencing a medical emergency, call 911 immediately.
               </p>
+              <p style="margin:10px 0 0 0;color:#64748b;font-size:11px;line-height:1.5;text-align:center;">
+                CEDEXX · 401 69th St, Miami Beach, FL 33141 · (754) 432-2201<br/>
+                Not interested? <a href="mailto:daisy@cedexx.net?subject=Unsubscribe" style="color:#050249;text-decoration:underline;">Unsubscribe</a> or reply STOP anytime.
+              </p>
             </td>
           </tr>
 
@@ -320,7 +324,9 @@ Enroll Your Family Starting at $18.99/mo: ${ENROLL_URL}
 
 With intention & care,
 Daisy Gonzalez | Founder & CEO, CEDEXX
+401 69th St, Miami Beach, FL 33141
 (754) 432-2201 | daisy@cedexx.net
+Unsubscribe: Reply STOP or email daisy@cedexx.net with subject "Unsubscribe".
 
 ---
 COMPLIANCE DISCLOSURE: CEDEXX is a technology and wellness membership platform, not a medical provider, doctor, or health insurance company. CEDEXX does not practice medicine, give medical advice, diagnose conditions, or prescribe medications. All clinical and behavioral health services are provided independently by licensed professionals in the Lyric Health network. For medical emergencies, call 911 immediately.`,
@@ -396,7 +402,9 @@ Start CareNow + Mental Wellness ($26.99/mo): ${ENROLL_URL}
 
 With intention & care,
 Daisy Gonzalez | Founder & CEO, CEDEXX
+401 69th St, Miami Beach, FL 33141
 (754) 432-2201 | daisy@cedexx.net
+Unsubscribe: Reply STOP or email daisy@cedexx.net with subject "Unsubscribe".
 
 ---
 COMPLIANCE DISCLOSURE: CEDEXX is a technology and wellness membership platform, not a medical provider, doctor, or health insurance company. CEDEXX does not practice medicine, give medical advice, diagnose conditions, or prescribe medications. All clinical and behavioral health services are provided independently by licensed professionals in the Lyric Health network. For medical emergencies, call 911 immediately.`,
@@ -488,7 +496,9 @@ Explore CareComplete™ ($34.99 Individual | $52.99 Family): ${ENROLL_URL}
 
 With intention & care,
 Daisy Gonzalez | Founder & CEO, CEDEXX
+401 69th St, Miami Beach, FL 33141
 (754) 432-2201 | daisy@cedexx.net
+Unsubscribe: Reply STOP or email daisy@cedexx.net with subject "Unsubscribe".
 
 ---
 COMPLIANCE DISCLOSURE: CEDEXX is a technology and wellness membership platform, not a medical provider, doctor, or health insurance company. CEDEXX does not practice medicine, give medical advice, diagnose conditions, or prescribe medications. All clinical and behavioral health services are provided independently by licensed professionals in the Lyric Health network. For medical emergencies, call 911 immediately.`,
@@ -587,7 +597,9 @@ How It Works:
 
 With intention & care,
 Daisy Gonzalez | Founder & CEO, CEDEXX
+401 69th St, Miami Beach, FL 33141
 (754) 432-2201 | daisy@cedexx.net
+Unsubscribe: Reply STOP or email daisy@cedexx.net with subject "Unsubscribe".
 
 ---
 COMPLIANCE DISCLOSURE: CEDEXX is a technology and wellness membership platform, not a medical provider, doctor, or health insurance company. CEDEXX does not practice medicine, give medical advice, diagnose conditions, or prescribe medications. All clinical and behavioral health services are provided independently by licensed professionals in the Lyric Health network. For medical emergencies, call 911 immediately.`,
@@ -655,7 +667,9 @@ Enroll Your Household Today: ${ENROLL_URL}
 
 With intention & care,
 Daisy Gonzalez | Founder & CEO, CEDEXX
+401 69th St, Miami Beach, FL 33141
 (754) 432-2201 | daisy@cedexx.net
+Unsubscribe: Reply STOP or email daisy@cedexx.net with subject "Unsubscribe".
 
 ---
 COMPLIANCE DISCLOSURE: CEDEXX is a technology and wellness membership platform, not a medical provider, doctor, or health insurance company. CEDEXX does not practice medicine, give medical advice, diagnose conditions, or prescribe medications. All clinical and behavioral health services are provided independently by licensed professionals in the Lyric Health network. For medical emergencies, call 911 immediately.`,
@@ -1030,7 +1044,9 @@ Explore CEDEXX Mental Wellness ($0 Therapy Session Fees): ${MENTAL_WELLNESS_ENRO
 
 With intention & care,
 Daisy Gonzalez | Founder & CEO, CEDEXX
+401 69th St, Miami Beach, FL 33141
 (754) 432-2201 | daisy@cedexx.net
+Unsubscribe: Reply STOP or email daisy@cedexx.net with subject "Unsubscribe".
 
 ---
 COMPLIANCE DISCLOSURE: CEDEXX is a technology and wellness membership platform, not a medical provider, doctor, or health insurance company. CEDEXX does not practice medicine, give medical advice, diagnose conditions, or prescribe medications. All clinical and behavioral health services are provided independently by licensed professionals in the Lyric Health network. For medical emergencies, call 911 immediately.`,
