@@ -19,25 +19,34 @@
       gtag('js', new Date());
 
       (function() {
-        // Automatically loads GA4 from window.GA_MEASUREMENT_ID or defaults to CEDEXX GA4 property G-RZ2P28BP7S
+        // Healthcare Privacy Safeguard: skip GA4 & ad pixels on clinical, registration, enrollment, and privacy routes
+        const sensitivePaths = /^\/(enroll|member-registration|patient-registration|delete-my-data|intake|visit|account|portal|consult|admin)/i;
+        const isSensitiveRoute = sensitivePaths.test(location.pathname);
+
+        // Automatically loads GA4 from window.GA_MEASUREMENT_ID or defaults to CEDEXX GA4 property G-RZ2P28BP7S (public pages only, query params stripped)
         const gaId = (window.GA_MEASUREMENT_ID || 'G-RZ2P28BP7S').trim();
-        if (gaId) {
+        if (gaId && !isSensitiveRoute) {
           const script = document.createElement('script');
           script.async = true;
           script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(gaId);
           document.head.appendChild(script);
-          gtag('config', gaId, { send_page_view: true });
+          gtag('config', gaId, {
+            send_page_view: true,
+            page_location: location.origin + location.pathname,
+            allow_google_signals: false,
+            allow_ad_personalization_signals: false
+          });
         }
 
-        // Optional Google Ads Tag (e.g. AW-XXXXXXXXXX) if configured
+        // Optional Google Ads Tag (e.g. AW-XXXXXXXXXX) if configured (public pages only)
         const gAdsId = (window.GOOGLE_ADS_ID || '').trim();
-        if (gAdsId) {
+        if (gAdsId && !isSensitiveRoute) {
           gtag('config', gAdsId);
         }
 
-        // Meta Pixel Loader (Healthcare Privacy-Safe — standard e-commerce events only)
+        // Meta Pixel Loader (Healthcare Privacy-Safe — public pages only, autoConfig disabled)
         const metaPixelId = (window.META_PIXEL_ID || localStorage.getItem('CEDEXX_META_PIXEL_ID') || '').trim();
-        if (metaPixelId) {
+        if (metaPixelId && !isSensitiveRoute) {
           !function(f,b,e,v,n,t,s)
           {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
           n.callMethod.apply(n,arguments):n.queue.push(arguments)};
